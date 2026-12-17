@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VentureMate — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/theme.css"></head><body>
+<header class="top"><div class="wrap bar"><a class="brand" href="/admin"><i>🛠️</i>VentureMate <b>Admin</b></a>
+ <nav class="tabs" id="tabs"><button data-p="ov" class="on">📊 Overview</button><button data-p="us">👥 Users</button><button data-p="tr">📣 Trend updates</button><button data-p="mk">🗂️ Market data</button></nav>
+ <div class="tools"><span id="dots"></span><a class="btn ghost sm" href="/">← User panel</a><button class="btn sm" onclick="logout()">Log out</button></div></div></header>
+<main class="wrap">
+<section class="page on" id="ov"><div class="hero" style="background:var(--grad2)"><div><h1>Admin control room 🛠️</h1><p>Manage users, publish market trend updates and moderate shared market data.</p></div><div class="art" id="heroArt"></div></div>
+ <div class="grid g4" id="stats" style="margin:18px 0"></div>
+ <div class="grid g2"><div class="card"><h3>📈 New sign-ups (last 14 days)</h3><div id="signups"></div></div><div class="card"><h3>💡 Ideas by category</h3><div id="cats"></div></div></div></section>
+<section class="page" id="us"><div class="head"><div><h2 class="title">👥 <span>Users</span></h2><div class="sub">Block, promote or delete accounts. Deleting removes that user's ideas and budget data.</div></div></div>
+ <div class="card"><div style="overflow:auto"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Ideas</th><th>Joined</th><th>Last login</th><th>Actions</th></tr></thead><tbody id="uBody"></tbody></table></div></div></section>
+<section class="page" id="tr"><div class="head"><div><h2 class="title">📣 Market <span>trend updates</span></h2><div class="sub">These appear in every user's dashboard ticker and updates feed.</div></div></div>
+ <div class="grid g2"><div class="card"><h3>➕ Publish update</h3><div class="row"><div><label>Emoji</label><input id="tEm" value="📈" maxlength="4"></div><div><label>Direction</label><select id="tDir"><option value="up">▲ Rising</option><option value="down">▼ Cooling</option><option value="stable">● Stable</option></select></div></div>
+  <label>Headline</label><input id="tTitle" maxlength="120" placeholder="Eid gift boxes demand is rising"><div style="height:10px"></div><label>Segment (optional)</label><input id="tSeg" maxlength="80" placeholder="Gift bundles"><div style="height:10px"></div><label>Note</label><textarea id="tNote" maxlength="300"></textarea>
+  <div style="margin-top:12px"><button class="btn" id="tGo">Publish</button></div><p class="sub" style="margin-top:10px">Only post trends you have verified — users will treat these as guidance.</p></div>
+ <div class="card"><h3>📜 Published</h3><div id="tList"></div></div></div></section>
+<section class="page" id="mk"><div class="head"><div><h2 class="title">🗂️ Shared <span>market data</span></h2><div class="sub">Remove spam or incorrect observations (also removes them from forecasts).</div></div></div>
+ <div class="card"><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Segment</th><th>Price</th><th>Demand</th><th>Observation</th><th>Source</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div></div></section>
+</main>
+<script src="/static/js/common.js"></script><script src="/static/js/admin.js"></script></body></html>

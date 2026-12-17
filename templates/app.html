@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VentureMate AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/theme.css"></head><body>
+<header class="top"><div class="wrap bar">
+ <a class="brand" href="/"><i>🚀</i>VentureMate <b>AI</b></a>
+ <nav class="tabs" id="tabs">
+  <button data-p="dash" class="on">🏠 Dashboard</button><button data-p="plan">💡 Plan</button><button data-p="ideas">📚 My Ideas</button>
+  <button data-p="budget">💰 Budget</button><button data-p="market">📈 Market &amp; ML</button><button data-p="launch">🎁 Launch Kit</button><button data-p="advisor">🤝 Advisor</button></nav>
+ <div class="tools"><span class="tag stable" id="gstat" role="status">Checking Gemini…</span><span id="dots"></span><button class="avatar" id="av" aria-label="Account menu">{{ user.name[:1]|upper }}</button></div>
+ <div class="menu" id="menu"><div style="padding:8px 12px"><b>{{ user.name }}</b><div class="sub" style="font-size:.78rem">{{ user.email }}</div></div>
+  <button id="mProfile">👤 Profile &amp; password</button>{% if user.role == 'admin' %}<a href="/admin">🛠️ Admin panel</a>{% endif %}<button onclick="logout()">🚪 Log out</button></div>
+</div></header>
+<main class="wrap">
+
+<section class="page on" id="dash">
+ <div class="hero"><div><p style="font-weight:700;letter-spacing:.14em;font-size:.78rem;opacity:.9;margin-bottom:8px">RISK TAKERS ARE MONEY MAKERS</p><h1>Salam, {{ user.name.split()[0] }}! 👋<br>Let's grow your venture today.</h1>
+  <p>Track your budget, spot rising markets and generate AI business plans — all in one colorful place.</p>
+  <div class="chips"><button class="btn sun" data-go="plan">✨ New business plan</button><button class="btn ghost" data-go="market">📈 Explore trends</button></div></div>
+  <div class="art" id="heroArt"></div></div>
+ <div class="ticker" id="ticker" hidden><div id="tickerIn"></div></div>
+ <div class="grid g4" id="kpis" style="margin:18px 0"></div>
+ <div class="head"><div><h2 class="title">🔥 Market <span>trend updates</span></h2><div class="sub" id="trendSub">Movers from the market observations in the app.</div></div><button class="btn alt sm" data-go="market">Add observation →</button></div>
+ <div class="grid g3" id="movers"></div>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card"><h3>📣 Latest updates from the team</h3><div id="updates"></div></div>
+  <div class="card"><h3>🍩 This month's spending</h3><div id="dDonut"></div><div style="margin-top:14px"><div class="sub" id="bLbl"></div><div class="bar-track"><i id="bBar" style="width:0"></i></div></div></div>
+ </div>
+ <div class="grid g3" style="margin-top:18px" id="feat"></div>
+ <div class="head" style="margin-top:34px"><div><h2 class="title">From “what if?” to your <span>first step</span></h2><div class="sub">Start small, learn from real customers and grow with a plan.</div></div></div>
+ <div class="grid g3">
+  <div class="card tilt"><div class="stepn">01</div><h3>Tell us what you have</h3><div class="sub">Share your skills, budget, city, time and reusable tools or supplies.</div></div>
+  <div class="card tilt"><div class="stepn">02</div><h3>Get your personalized plan</h3><div class="sub">Gemini creates a plan with costs, risks and a first-month roadmap.</div></div>
+  <div class="card tilt"><div class="stepn">03</div><h3>Track and adjust</h3><div class="sub">Compare planned and actual costs, log market signals and watch the forecast.</div></div></div>
+</section>
+
+<section class="page" id="plan">
+ <div class="head"><div><h2 class="title">💡 AI <span>Business Plan</span> Generator</h2><div class="sub">Tell Gemini about yourself — get a full plan in Roman Urdu.</div></div></div>
+ <div class="card"><div class="row">
+  <div><label>Starting budget (PKR)</label><input id="gBudget" type="number" value="50000" min="1000"></div>
+  <div><label>City / area</label><input id="gCity" placeholder="Sialkot"></div>
+  <div><label>Time per day</label><select id="gTime"><option value="1-2 hours">1–2 hours</option><option value="3-4 hours" selected>3–4 hours</option><option value="5-6 hours">5–6 hours</option><option value="Full-time">Full-time</option></select></div></div>
+  <div class="row"><div><label>Your skills</label><input id="gSkills" placeholder="stitching, design, cooking…"></div>
+  <div><label>Interests</label><input id="gInt" placeholder="fashion, tech, food…"></div>
+  <div><label>Target customers</label><input id="gMarket" value="Customers in Pakistan"></div></div>
+  <label>Tools / materials you already own</label><textarea id="gRes" placeholder="sewing machine, laptop, phone…"></textarea>
+  <div style="margin-top:14px"><button class="btn" id="gGo">✨ Generate plan</button></div></div>
+ <div id="planOut" style="margin-top:18px"></div>
+</section>
+
+<section class="page" id="ideas"><div class="head"><div><h2 class="title">📚 My saved <span>ideas</span></h2><div class="sub">Only you can see these.</div></div></div><div class="grid g2" id="ideaList"></div><div id="ideaView" style="margin-top:18px"></div></section>
+
+<section class="page" id="budget">
+ <div class="head"><div><h2 class="title">💰 Monthly <span>budget</span></h2><div class="sub">Income, expenses and planned startup costs.</div></div>
+  <div style="display:flex;gap:10px;align-items:end"><div><label>Month</label><input id="bMonth" type="month"></div></div></div>
+ <div class="grid g4" id="bKpis"></div>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card"><h3>➕ Add entry</h3><div class="row"><div><label>Type</label><select id="eType"><option value="expense">Expense</option><option value="income">Income</option><option value="planned">Planned cost</option></select></div>
+   <div><label>Category</label><select id="eCat"><option>Inventory</option><option>Marketing</option><option>Delivery</option><option>Equipment</option><option>Rent &amp; utilities</option><option>Sales</option><option>Services</option><option>Other</option></select></div></div>
+   <div class="row"><div><label>Amount (PKR)</label><input id="eAmt" type="number" min="1"></div><div><label>Date</label><input id="eDate" type="date"></div></div>
+   <label>Note</label><input id="eNote" maxlength="300"><div style="margin-top:12px"><button class="btn" id="eGo">Add</button></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>Monthly budget target (PKR)</label><div style="display:flex;gap:8px"><input id="tAmt" type="number" min="0"><button class="btn alt" id="tGo">Save</button></div></div>
+  <div class="card"><h3>🍩 Where the money goes</h3><div id="bDonut"></div><div style="margin-top:14px"><button class="btn sun" id="bAi">🤖 AI budget review</button></div><div class="pre" id="bInsight" style="display:none;margin-top:12px"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>🧾 Entries</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div></div>
+</section>
+
+<section class="page" id="market">
+ <div class="head"><div><h2 class="title">📈 Market <span>&amp; ML forecast</span></h2><div class="sub">Log what you see in the market; a linear-regression model projects next month (needs 3+ months).</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt sm" id="mDemo">Load fictional demo data</button></div></div>
+ <div class="grid g2"><div class="card"><h3>📝 Add observation</h3>
+  <div class="row"><div><label>Business segment</label><input id="oSeg" list="segList" placeholder="Home bakery, Nail art…"><datalist id="segList"></datalist></div><div><label>Date</label><input id="oDate" type="date"></div></div>
+  <div class="row"><div><label>Price seen (PKR, optional)</label><input id="oPrice" type="number" min="0"></div><div><label>Demand signal (1 low – 5 high)</label><select id="oDem"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div></div>
+  <label>What did you observe?</label><textarea id="oObs" maxlength="400" style="min-height:60px"></textarea><label style="margin-top:10px">Source</label><input id="oSrc" maxlength="200" placeholder="Shop visit, customer chat, Instagram page…">
+  <div style="margin-top:12px"><button class="btn" id="oGo">Save observation</button></div></div>
+  <div class="card"><h3>🔎 Analyze a segment</h3><label>Segment</label><select id="mSeg"></select>
+   <div class="row" style="margin-top:12px"><div><label>City (live search)</label><input id="mCity" value="Pakistan"></div></div>
+   <div class="chips"><button class="btn sun sm" id="mAi">🤖 Gemini market brief</button><button class="btn alt sm" id="mLive">🌐 Search live web</button></div>
+   <div id="mFore" class="grid g2" style="margin-top:14px"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>📊 Monthly trend</h3><div id="mChart"></div></div>
+ <div class="grid g2" style="margin-top:18px"><div class="card"><h3>🗓️ Monthly averages</h3><div id="mTable"></div></div><div class="card"><h3>🧠 AI insights</h3><div id="mAiOut" class="pre">Choose a segment and run a Gemini brief or live search.</div><div id="mSrcs"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>🗂️ Observations</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Segment</th><th>Price</th><th>Demand</th><th>Source</th><th></th></tr></thead><tbody id="oBody"></tbody></table></div></div>
+</section>
+
+<section class="page" id="launch"><div class="head"><div><h2 class="title">🎁 Your <span>launch kit</span></h2><div class="sub">Social bio and post, WhatsApp announcement and customer questions for your first offer.</div></div></div>
+ <div class="card"><div class="row"><div><label>Choose an idea</label><select id="lkSel"></select></div></div>
+  <div class="grid g3" style="margin:6px 0 16px"><div class="tilt card" style="background:var(--bg);text-align:center;box-shadow:none"><div style="font-size:2.4rem">📱</div><b>Social bio &amp; post</b></div><div class="tilt card" style="background:var(--bg);text-align:center;box-shadow:none"><div style="font-size:2.4rem">✉️</div><b>WhatsApp announcement</b></div><div class="tilt card" style="background:var(--bg);text-align:center;box-shadow:none"><div style="font-size:2.4rem">❓</div><b>Customer questions</b></div></div>
+  <button class="btn sun" id="lkGo">🎁 Create my launch kit</button></div><div class="grid g3" id="lkOut" style="margin-top:18px"></div></section>
+
+<section class="page" id="advisor"><div class="head"><div><h2 class="title">🤝 Business <span>Advisor</span></h2><div class="sub">Ask anything about starting or running your business.</div></div></div>
+ <div class="card"><div class="chatbox" id="chat"><div class="msg ai">Salam! Main aapka business advisor hoon. Pricing, marketing, ya kisi bhi idea par sawal poochein. 😊</div></div>
+ <div style="display:flex;gap:8px;margin-top:10px"><input id="chIn" placeholder="Apna sawal likhein…" maxlength="3000"><button class="btn" id="chGo">Send</button></div></div></section>
+</main>
+
+<div class="modal" id="profModal"><div class="card"><h3>👤 Your profile</h3><label>Name</label><input id="pName" value="{{ user.name }}"><div style="height:10px"></div>
+ <label>Current password (only to change it)</label><input id="pOld" type="password"><div style="height:10px"></div><label>New password (8+ chars)</label><input id="pNew" type="password">
+ <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="pSave">Save</button><button class="btn ghost" id="pClose">Close</button></div></div></div>
+
+<script src="/static/js/common.js"></script><script src="/static/js/app.js"></script>
+</body></html>

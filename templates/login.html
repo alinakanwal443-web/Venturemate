@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VentureMate AI — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/theme.css"></head><body>
+<div class="authwrap">
+ <div class="authart"><div class="art" id="art" style="min-height:260px"></div>
+  <div class="brand" style="color:#fff"><i style="background:#fff;color:var(--c2)">🚀</i>VentureMate <b style="-webkit-text-fill-color:#fff">AI</b></div>
+  <h1>Apna business plan karo,<br>smartly. ✨</h1>
+  <p style="opacity:.92">AI business plans, monthly budget tracking and live market trends — made for small ventures in Pakistan.</p>
+  <ul><li><span>💡</span> AI-generated business ideas &amp; launch kits</li><li><span>💰</span> Budget &amp; expense tracking in PKR</li><li><span>📈</span> Market trends with ML forecasts</li></ul></div>
+ <div class="authform"><div class="card tilt">
+  <div class="switch"><button id="tL" class="on">Login</button><button id="tR">Create account</button></div>
+  <h2 id="ttl" style="margin-bottom:4px">Welcome back 👋</h2><p class="sub" id="sub" style="margin-bottom:16px">Log in to open your dashboard.</p>
+  <div id="nameBox" style="display:none;margin-bottom:12px"><label>Full name</label><input id="name" autocomplete="name" placeholder="e.g. Ayesha Khan"></div>
+  <div style="margin-bottom:12px"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div><label>Password <span id="hint" class="sub"></span></label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+  <div class="err" id="err"></div>
+  <button class="btn" id="go" style="width:100%">Login</button>
+  <p class="sub" style="margin-top:14px;text-align:center">🔒 Passwords are stored hashed, never as plain text.</p>
+ </div></div></div>
+<script src="/static/js/common.js"></script>
+<script>
+$('#art').innerHTML=ART.hero;enhance();
+let reg=false;
+function mode(r){reg=r;$('#tL').classList.toggle('on',!r);$('#tR').classList.toggle('on',r);$('#nameBox').style.display=r?'block':'none';
+ $('#ttl').textContent=r?'Join VentureMate 🎉':'Welcome back 👋';$('#sub').textContent=r?'Create your free account in seconds.':'Log in to open your dashboard.';
+ $('#go').textContent=r?'Create account':'Login';$('#hint').textContent=r?'(8+ characters)':'';$('#pw').autocomplete=r?'new-password':'current-password';$('#err').textContent=''}
+$('#tL').onclick=()=>mode(false);$('#tR').onclick=()=>mode(true);
+async function submit(){
+ const body={email:$('#email').value,password:$('#pw').value};if(reg)body.name=$('#name').value;
+ const b=$('#go');b.disabled=true;$('#err').textContent='';
+ try{await api(reg?'/api/auth/register':'/api/auth/login',{method:'POST',body});location.href='/'}
+ catch(e){$('#err').textContent=e.message}finally{b.disabled=false}}
+$('#go').onclick=submit;document.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+</script></body></html>
